@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   check-updates:
-    runs-on: ubuntu-latest
+    runs-on: ${{ !github.event.pull_request.head.repo.fork && vars.RUNNER_LINUX || 'ubuntu-latest' }}
     outputs:
       matrix: ${{ steps.check.outputs.matrix }}
 
@@ -117,7 +117,7 @@ jobs:
   update-edition:
     needs: check-updates
     if: fromJson(needs.check-updates.outputs.matrix).include[0] != null
-    runs-on: ubuntu-latest
+    runs-on: ${{ !github.event.pull_request.head.repo.fork && vars.RUNNER_LINUX || 'ubuntu-latest' }}
     strategy:
       matrix: ${{ fromJson(needs.check-updates.outputs.matrix) }}
       fail-fast: false
